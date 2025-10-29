@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BebooTinni - Productos para Bebé</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* === ESTILOS DE POPUPS === */
+    .popup-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .popup-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      max-width: 90%;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: popup 0.4s ease;
+    }
+    .popup-content h3 {
+      margin: 0 0 1rem;
+      color: var(--celeste-suave);
+      font-size: 1.4rem;
+    }
+    .popup-content p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 0 1.5rem;
+    }
+    .popup-content a {
+      color: var(--naranja-suave);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    @keyframes popup {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === POPUP: POLÍTICA DE COOKIES === -->
+  <div id="popupCookies" class="popup-overlay">
+    <div class="popup-content">
+      <h3>Política de Cookies</h3>
+      <p>Usamos cookies para mejorar tu experiencia. Al continuar, aceptas nuestra <a href="/pdf/politica-cookies.pdf" target="_blank">Política de Cookies</a>.</p>
+      <button class="btn" onclick="aceptarCookies()" style="background:var(--naranja-suave); width:100%;">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- === POPUP: AVISO DE PRIVACIDAD === -->
+  <div id="popupPrivacidad" class="popup-overlay" style="display:none;">
+    <div class="popup-content">
+      <h3>Aviso de Privacidad</h3>
+      <p>Conoce cómo protegemos tus datos. Lee nuestro <a href="/pdf/aviso-privacidad.pdf" target="_blank">Aviso de Privacidad</a>.</p>
+      <button class="btn" onclick="aceptarPrivacidad()" style="background:var(--celeste-suave); width:100%;">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- === POPUP: TÉRMINOS Y CONDICIONES === -->
+  <div id="popupTerminos" class="popup-overlay" style="display:none;">
+    <div class="popup-content">
+      <h3>Términos y Condiciones</h3>
+      <p>Al usar BebooTinni, aceptas nuestros <a href="/pdf/terminos-condiciones.pdf" target="_blank">Términos y Condiciones</a>.</p>
+      <button class="btn" onclick="aceptarTerminos()" style="background:var(--verde-menta); width:100%;">Aceptar y Continuar</button>
+    </div>
+  </div>
+
+  <!-- === TU CONTENIDO ORIGINAL === -->
+  <nav>
+    <div class="container">
+      <h2 style="color: var(--rosa-bebe);">BebooTinni</h2>
+      <div>
+        <a href="/login">Iniciar Sesión</a>
+        <a href="/register">Registrarse</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="slider">
+    <div class="container" style="text-align:center;">
+      <h1>Bienvenidos a BebooTinni</h1>
+      <p>Productos Esenciales para Tu Bebé</p>
+      <a href="/register" class="btn">Regístrate y Ahorra</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 style="text-align:center; color:var(--celeste-suave);">Ofertas Destacadas</h2>
+    <p style="text-align:center;">En BebooTinni ofrecemos pañales, toallitas húmedas, cremas y accesorios ecológicos e hipoalergénicos para bebés, con entregas rápidas en México.</p>
+    <div class="grid" style="margin-top:2rem;">
+      <div class="card">
+        <img src="img/pañaleseco.jpg" alt="Pañales">
+        <div class="card-body">
+          <h3>Pañales Ecológicos</h3>
+          <p>$299</p>
+          <button class="btn" onclick="alert('Regístrate para comprar')">Comprar</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/toallitas.png" alt="Toallitas">
+        <div class="card-body">
+          <h3>Toallitas Húmedas</h3>
+          <p>$89</p>
+          <button class="btn" onclick="alert('Regístrate para comprar')">Comprar</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/crema.png" alt="Crema">
+        <div class="card-body">
+          <h3>Crema Hipoalergénica</h3>
+          <p>$149</p>
+          <button class="btn" onclick="alert('Regístrate para comprar')">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === SCRIPT DE POPUPS === -->
+  <script>
+    // === FORZAR QUE APAREZCAN SIEMPRE EN INDEX (PARA PRUEBAS) ===
+    // Comenta la línea de abajo si quieres que solo aparezcan la primera vez
+    localStorage.removeItem('cookies');
+    localStorage.removeItem('privacidad');
+    localStorage.removeItem('terminos');
+
+    // Mostrar popups solo en index.html
+    if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+      const cookies = localStorage.getItem('cookies');
+      const privacidad = localStorage.getItem('privacidad');
+      const terminos = localStorage.getItem('terminos');
+
+      if (!cookies) {
+        setTimeout(() => document.getElementById('popupCookies').style.display = 'flex', 800);
+      } else if (!privacidad) {
+        setTimeout(() => document.getElementById('popupPrivacidad').style.display = 'flex', 800);
+      } else if (!terminos) {
+        setTimeout(() => document.getElementById('popupTerminos').style.display = 'flex', 800);
+      }
+    }
+
+    function aceptarCookies() {
+      localStorage.setItem('cookies', 'true');
+      document.getElementById('popupCookies').style.display = 'none';
+      document.getElementById('popupPrivacidad').style.display = 'flex';
+    }
+
+    function aceptarPrivacidad() {
+      localStorage.setItem('privacidad', 'true');
+      document.getElementById('popupPrivacidad').style.display = 'none';
+      document.getElementById('popupTerminos').style.display = 'flex';
+    }
+
+    function aceptarTerminos() {
+      localStorage.setItem('terminos', 'true');
+      document.getElementById('popupTerminos').style.display = 'none';
+    }
+  </script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agregar Producto - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/home-cliente" style="font-weight:600; color:var(--rosa-bebe);">BebooTinni</a>
+      <div>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/carrito" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="/agregar-producto">Agregar Producto</a>
+        <a href="/micuenta">Mi Cuenta</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/about">Acerca de</a>
+        <a href="#" onclick="logout()">Salir</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width:600px; margin-top:2rem;">
+    <h1 style="text-align:center; color:var(--celeste-suave);">Agregar Nuevo Producto</h1>
+    <div class="card">
+      <div class="card-body">
+        <form id="formProducto" enctype="multipart/form-data">
+          <label>Foto del producto</label>
+          <input type="file" id="foto" accept="image/*" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+
+          <label>Nombre del producto</label>
+          <input type="text" id="nombre" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+
+          <label>Categoría</label>
+          <select id="categoria" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;">
+            <option value="">Selecciona...</option>
+            <option value="Pañales">Pañales</option>
+            <option value="Toallitas Húmedas">Toallitas Húmedas</option>
+            <option value="Cremas y Cuidado">Cremas y Cuidado</option>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+
+          <label>Precio ($)</label>
+          <input type="number" id="precio" min="1" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+
+          <label>Descripción</label>
+          <textarea id="descripcion" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:15px; border:1px solid #ddd; height:100px;"></textarea>
+
+          <label>
+            <input type="checkbox" id="eco" />
+            Producto Ecológico
+          </label>
+
+          <button type="submit" class="btn" style="width:100%; background:var(--verde-menta); margin-top:1rem;">
+            Publicar Producto
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Verificar login
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) window.location.href = '/login';
+
+    document.getElementById('formProducto').onsubmit = async (e) => {
+      e.preventDefault();
+
+      const file = document.getElementById('foto').files[0];
+      if (!file) return alert('Selecciona una foto');
+
+      const formData = new FormData();
+      formData.append('foto', file);
+      formData.append('nombre', document.getElementById('nombre').value);
+      formData.append('categoria', document.getElementById('categoria').value);
+      formData.append('precio', document.getElementById('precio').value);
+      formData.append('descripcion', document.getElementById('descripcion').value);
+      formData.append('eco', document.getElementById('eco').checked);
+
+      try {
+        const res = await fetch('/api/productos', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Producto agregado con éxito');
+          window.location.href = '/catalogo';
+        } else {
+          alert(data.message);
+        }
+      } catch (err) {
+        alert('Error al subir producto');
+      }
+    };
+  </script>
+</body>
+</html>

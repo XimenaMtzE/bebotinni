@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenido - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <div class="container">
+      <h2>BebooTinni</h2>
+      <div>
+        <a href="/agregar-producto">Agregar Producto</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/carrito">Carrito (<span class="cart-count">0</span>)</a>
+        <a href="/micuenta">Mi Cuenta</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/about">Acerca de</a>
+        <a href="#" onclick="logout()">Salir</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BIENVENIDA -->
+  <div class="container" style="text-align:center; margin-top:3rem; margin-bottom:4rem;">
+    <h1>¡Hola, <span id="nombreUsuario" style="color:var(--rosa-fuerte);"></span>!</h1>
+    <p style="font-size:1.1rem; max-width:700px; margin:1rem auto; color:var(--rosa-texto);">
+      Bienvenido a tu panel. Explora nuestro catálogo ecológico, administra tu cuenta y descubre tips para tu bebé.
+    </p>
+    <a href="/catalogo" class="btn" style="margin-top:1.5rem; padding:1rem 2.5rem;">Ir al Catálogo</a>
+  </div>
+
+  <!-- RECUADROS EXPLICATIVOS -->
+  <div class="container">
+    <div class="grid" style="gap:2rem; margin-top:2rem;">
+
+      <!-- CATÁLOGO -->
+      <div class="info-card fade-in">
+        <div class="info-icon" style="background:var(--rosa-bebe);">
+          <i class="fas fa-baby"></i>
+        </div>
+        <h3>Catálogo</h3>
+        <p>Explora pañales ecológicos, toallitas hipoalergénicas y cremas suaves para tu bebé.</p>
+        <a href="/catalogo" class="btn" style="margin-top:1rem; font-size:0.9rem; padding:0.6rem 1.2rem;">Ver Productos</a>
+      </div>
+
+      <!-- CARRITO -->
+      <div class="info-card fade-in">
+        <div class="info-icon" style="background:var(--rosa-fuerte);">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3>Carrito</h3>
+        <p>Revisa tus productos seleccionados, aplica cupones y finaliza tu compra segura.</p>
+        <a href="/carrito" class="btn" style="margin-top:1rem; font-size:0.9rem; padding:0.6rem 1.2rem;">Ir al Carrito</a>
+      </div>
+
+      <!-- MI CUENTA -->
+      <div class="info-card fade-in">
+        <div class="info-icon" style="background:var(--rosa-texto-fuerte);">
+          <i class="fas fa-user"></i>
+        </div>
+        <h3>Mi Cuenta</h3>
+        <p>Actualiza tus datos, revisa tus pedidos y gestiona tu perfil de cliente.</p>
+        <a href="/micuenta" class="btn" style="margin-top:1rem; font-size:0.9rem; padding:0.6rem 1.2rem;">Ver Mi Cuenta</a>
+      </div>
+
+      <!-- BLOG -->
+      <div class="info-card fade-in">
+        <div class="info-icon" style="background:var(--celeste-bebe);">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h3>Blog</h3>
+        <p>Lee consejos sobre crianza, productos ecológicos y cuidado del bebé.</p>
+        <a href="/blog" class="btn" style="margin-top:1rem; font-size:0.9rem; padding:0.6rem 1.2rem;">Leer Artículos</a>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="info-card fade-in">
+        <div class="info-icon" style="background:var(--verde-menta);">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h3>Contacto</h3>
+        <p>Escríbenos tus dudas. Respondemos en menos de 24 horas.</p>
+        <a href="/contacto" class="btn" style="margin-top:1rem; font-size:0.9rem; padding:0.6rem 1.2rem;">Escribir Mensaje</a>
+      </div>
+
+      <!-- ACERCA DE -->
+      <div class="info-card fade-in">
+        <div class="info-icon" style="background:var(--amarillo-pastel);">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3>Acerca de</h3>
+        <p>Conoce nuestra historia, misión y compromiso con la ecología y los bebés.</p>
+        <a href="/about" class="btn" style="margin-top:1rem; font-size:0.9rem; padding:0.6rem 1.2rem;">Saber Más</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="js/app.js"></script>
+  <script>
+    // Mostrar nombre del usuario
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user) {
+      document.getElementById('nombreUsuario').textContent = user.nombre;
+    } else {
+      window.location.href = '/login';
+    }
+
+    // Animación de entrada
+    document.querySelectorAll('.info-card').forEach((card, index) => {
+      card.style.animationDelay = `${index * 0.15}s`;
+    });
+  </script>
+
+  <!-- ESTILOS LOCALES (opcional, todo está en style.css) -->
+  <style>
+    .info-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: var(--sombra-suave);
+      border: 1.5px solid var(--gris-borde);
+      transition: all 0.4s ease;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--rosa-bebe);
+    }
+
+    .info-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      color: white;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .info-card h3 {
+      font-size: 1.35rem;
+      margin: 0.8rem 0;
+      color: var(--rosa-texto-fuerte);
+      font-weight: 700;
+    }
+
+    .info-card p {
+      color: var(--rosa-texto);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+
+</body>
+</html>

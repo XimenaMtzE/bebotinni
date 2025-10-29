@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registrarse - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" style="font-weight:600; color:var(--rosa-bebe);">BebooTinni</a>
+      <a href="/login">Iniciar Sesión</a>
+    </div>
+  </nav>
+  <div class="container" style="max-width:400px; margin-top:3rem;">
+    <div class="card">
+      <div class="card-body">
+        <h2 style="text-align:center; color:var(--celeste-suave);">Crear Cuenta</h2>
+        <form onsubmit="return register(this)">
+          <input type="text" name="nombre" placeholder="Nombre completo" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+          <input type="email" name="email" placeholder="Correo" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+          <input type="password" name="password" placeholder="Contraseña" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+          <button type="submit" class="btn" style="width:100%;">Registrarse</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

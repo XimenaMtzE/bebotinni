@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrito - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .carrito-item {
+      background: linear-gradient(135deg, #fff, #f9f9fb);
+      border-radius: 18px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .carrito-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .carrito-img {
+      width: 90px; height: 90px; object-fit: cover; border-radius: 14px; border: 2px solid #eee;
+    }
+    .cantidad-btn {
+      background: var(--rosa-bebe); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: bold; cursor: pointer;
+    }
+    .cantidad-btn:hover { background: var(--naranja-suave); }
+    .resumen-card {
+      background: linear-gradient(135deg, #a7c7e7, #ffd1dc);
+      color: white; border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .cupon-input {
+      padding: 0.8rem; border-radius: 25px; border: 2px solid #ddd; width: 70%; margin-right: 0.5rem;
+    }
+    .pago-opcion {
+      background: white; color: #333; padding: 1rem; border-radius: 15px; margin: 0.5rem 0; cursor: pointer; text-align: center; transition: all 0.3s;
+    }
+    .pago-opcion:hover, .pago-opcion.selected {
+      background: var(--verde-menta); color: white; transform: scale(1.03);
+    }
+    .anim-count {
+      animation: bounce 0.5s ease;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/home-cliente" style="font-weight:600; color:var(--rosa-bebe);">BebooTinni</a>
+      <div>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/carrito" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="/agregar-producto">Agregar Producto</a>
+        <a href="/micuenta">Mi Cuenta</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/about">Acerca de</a>
+        <a href="#" onclick="logout()">Salir</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top:2rem;">
+    <h1 style="text-align:center; color:var(--celeste-suave); font-size:2rem; margin-bottom:1.5rem;">
+      Tu Carrito de Compras
+    </h1>
+
+    <div id="listaCarrito"></div>
+
+    <!-- RESUMEN -->
+    <div id="resumenCarrito" class="resumen-card" style="display:none; margin-top:2rem;">
+      <h2 style="margin:0 0 1rem; font-size:1.5rem;">Resumen de Compra</h2>
+      <p style="margin:0.5rem 0; font-size:1.1rem;"><strong>Subtotal:</strong> $<span id="subtotal">0.00</span></p>
+      <p style="margin:0.5rem 0; font-size:1.1rem;"><strong>Envío:</strong> <span style="color:#fff">Gratis</span></p>
+      <p style="margin:0.5rem 0; font-size:1.1rem;"><strong>Descuento:</strong> $<span id="descuento">0.00</span></p>
+      <hr style="border:1px dashed rgba(255,255,255,0.5); margin:1rem 0;">
+      <p style="margin:0; font-size:1.8rem; font-weight:700;">Total: $<span id="total">0.00</span></p>
+
+      <!-- CUPÓN -->
+      <div style="margin:1.5rem 0; display:flex; justify-content:center;">
+        <input type="text" id="cuponInput" class="cupon-input" placeholder="Cupón (ej: BEBE10)" />
+        <button class="btn" style="background:white; color:var(--naranja-suave); width:auto; padding:0 1rem;" onclick="aplicarCupon()">
+          Aplicar
+        </button>
+      </div>
+
+      <!-- MÉTODOS DE PAGO -->
+      <p style="margin:1rem 0 0.5rem; font-size:0.9rem; opacity:0.9;">Selecciona método de pago:</p>
+      <div onclick="seleccionarPago('tarjeta')" class="pago-opcion"><i class="fas fa-credit-card"></i> Tarjeta</div>
+      <div onclick="seleccionarPago('paypal')" class="pago-opcion"><i class="fab fa-paypal"></i> PayPal</div>
+      <div onclick="seleccionarPago('oxxo')" class="pago-opcion"><i class="fas fa-barcode"></i> OXXO</div>
+
+      <button class="btn" style="background:white; color:var(--verde-menta); width:100%; margin-top:1rem; font-weight:600; font-size:1.1rem;" onclick="procederCheckout()">
+        Completar Compra
+      </button>
+    </div>
+
+    <!-- CARRITO VACÍO -->
+    <div id="carritoVacio" style="text-align:center; padding:4rem 2rem; display:none;">
+      <i class="fas fa-shopping-bag" style="font-size:5rem; color:#e0e0e0; margin-bottom:1rem;"></i>
+      <p style="font-size:1.4rem; color:#999; margin:1rem 0;">¡Tu carrito está vacío!</p>
+      <a href="/catalogo" class="btn" style="background:var(--rosa-bebe); padding:0.8rem 2rem; font-size:1.1rem;">
+        Explorar Productos
+      </a>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    let metodoPago = 'tarjeta';
+    let descuentoAplicado = 0;
+
+    function updateCartCount() {
+      const count = carrito.reduce((sum, p) => sum + (p.cantidad || 1), 0);
+      const el = document.querySelector('.cart-count');
+      el.textContent = count;
+      if (count > 0) el.classList.add('anim-count');
+      setTimeout(() => el.classList.remove('anim-count'), 500);
+    }
+
+    function renderCarrito() {
+      const lista = document.getElementById('listaCarrito');
+      const resumen = document.getElementById('resumenCarrito');
+      const vacio = document.getElementById('carritoVacio');
+
+      if (carrito.length === 0) {
+        resumen.style.display = 'none';
+        vacio.style.display = 'block';
+        lista.innerHTML = '';
+        updateCartCount();
+        return;
+      }
+
+      vacio.style.display = 'none';
+      resumen.style.display = 'block';
+      lista.innerHTML = '';
+
+      let subtotal = 0;
+      carrito.forEach((item, i) => {
+        const cantidad = item.cantidad || 1;
+        const totalItem = item.precio * cantidad;
+        subtotal += totalItem;
+
+        const div = document.createElement('div');
+        div.className = 'carrito-item';
+        div.innerHTML = `
+          <img src="${item.img}" class="carrito-img" alt="${item.nombre}">
+          <div style="flex:1;">
+            <h3 style="margin:0; font-size:1.1rem; color:#333;">${item.nombre}</h3>
+            <p style="margin:3px 0; color:#666; font-size:0.9rem;">${item.categoria || 'Producto'}</p>
+            <p style="margin:0; font-weight:600; color:var(--naranja-suave);">$${item.precio.toFixed(2)}</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <button class="cantidad-btn" onclick="cambiarCantidad(${i}, -1)">−</button>
+            <span style="font-weight:600; min-width:30px; text-align:center;">${cantidad}</span>
+            <button class="cantidad-btn" onclick="cambiarCantidad(${i}, 1)">+</button>
+          </div>
+          <button onclick="eliminarDelCarrito(${i})" style="background:none; border:none; color:#ff6b6b; font-size:1.4rem; margin-left:0.5rem;">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        `;
+        lista.appendChild(div);
+      });
+
+      const total = subtotal - descuentoAplicado;
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('descuento').textContent = descuentoAplicado.toFixed(2);
+      document.getElementById('total').textContent = total.toFixed(2);
+      updateCartCount();
+    }
+
+    function cambiarCantidad(i, cambio) {
+      const nuevo = (carrito[i].cantidad || 1) + cambio;
+      if (nuevo <= 0) {
+        eliminarDelCarrito(i);
+      } else {
+        carrito[i].cantidad = nuevo;
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        renderCarrito();
+      }
+    }
+
+    function eliminarDelCarrito(i) {
+      carrito.splice(i, 1);
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      renderCarrito();
+    }
+
+    function aplicarCupon() {
+      const cupon = document.getElementById('cuponInput').value.trim().toUpperCase();
+      if (cupon === 'BEBE10') {
+        const subtotal = parseFloat(document.getElementById('subtotal').textContent);
+        descuentoAplicado = subtotal * 0.1;
+        renderCarrito(); // Recalcular total
+        alert("¡Cupón BEBE10 aplicado! 10% de descuento");
+        document.getElementById('cuponInput').value = '';
+      } else if (cupon) {
+        alert("Cupón inválido. Prueba con BEBE10");
+      }
+    }
+
+    function seleccionarPago(metodo) {
+      metodoPago = metodo;
+      document.querySelectorAll('.pago-opcion').forEach(el => el.classList.remove('selected'));
+      event.target.closest('.pago-opcion').classList.add('selected');
+    }
+
+    function procederCheckout() {
+      if (carrito.length === 0) return alert("Tu carrito está vacío");
+      
+      const total = document.getElementById('total').textContent;
+      const metodo = metodoPago === 'tarjeta' ? 'Tarjeta' : metodoPago === 'paypal' ? 'PayPal' : 'OXXO';
+      
+      alert(`¡Compra simulada exitosa!\n\nTotal pagado: $${total}\nMétodo: ${metodo}\n\n¡Gracias por comprar en BebooTinni!\nRecibirás un correo de confirmación.`);
+
+      carrito = [];
+      descuentoAplicado = 0;
+      localStorage.setItem('carrito', JSON.stringify([]));
+      renderCarrito();
+    }
+
+    // VERIFICAR LOGIN
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) window.location.href = '/login';
+
+    // INICIAR
+    renderCarrito();
+    updateCartCount();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Acerca de Nosotros - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/home-cliente" style="font-weight:600; color:var(--rosa-bebe);">BebooTinni</a>
+      <div>
+         <a href="/agregar-producto">Agregar Producto</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/carrito" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="/micuenta">Mi Cuenta</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <a href="#" onclick="logout()">Salir</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container" style="max-width:900px; margin-top:2rem;">
+    <h1 style="text-align:center; color:var(--celeste-suave);">Acerca de BebooTinni</h1>
+    <div class="card" style="text-align:center; padding:2rem;">
+      <img src="img/bebe.png" alt="Equipo" style="border-radius:50%; width:150px; height:150px; object-fit:cover; margin-bottom:1rem;">
+      <h3>Nuestro Emprendimiento Familiar</h3>
+      <p>Somos un emprendimiento familiar en <strong>Reynosa, Tam., México</strong>, enfocado en productos ecológicos para bebés como pañales y toallitas hipoalergénicas.</p>
+      <p>Ofrecemos calidad y comodidad con entregas seguras en todo México.</p>
+    </div>
+    <div class="grid" style="margin-top:2rem;">
+      <div class="card">
+        <i class="fas fa-leaf" style="font-size:2.5rem; color:var(--verde-menta); margin-bottom:1rem;"></i>
+        <h4>Ecológicos</h4>
+        <p>Pañales biodegradables y sin químicos.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-shield-alt" style="font-size:2.5rem; color:var(--rosa-bebe); margin-bottom:1rem;"></i>
+        <h4>Hipoalergénicos</h4>
+        <p>Seguros para la piel más sensible.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-truck" style="font-size:2.5rem; color:var(--naranja-suave); margin-bottom:1rem;"></i>
+        <h4>Entregas Rápidas</h4>
+        <p>En Reynosa y todo México.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin:3rem 0;">
+      <a href="/catalogo" class="btn" style="background:var(--amarillo-pastel); color:#555;">
+        Explora Nuestro Catálogo
+      </a>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

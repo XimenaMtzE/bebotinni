@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/home-cliente" style="font-weight:600; color:var(--rosa-bebe);">BebooTinni</a>
+      <div>
+        <a href="/carrito">Carrito (<span class="cart-count">0</span>)</a>
+        <a href="/micuenta">Mi Cuenta</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/about">Acerca de</a>
+        <a href="#" onclick="logout()">Salir</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <h1 style="text-align:center; color:var(--celeste-suave);">Catálogo de Productos</h1>
+    <div style="text-align:center; margin:1rem 0;">
+      <button class="btn" onclick="filterEco(true)">Ecológicos</button>
+      <button class="btn" onclick="filterEco(false)">Todos</button>
+    </div>
+    <div class="grid" id="productosGrid"></div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    let allProductos = [];
+    fetch('/api/productos')
+      .then(res => res.json())
+      .then(productos => {
+        allProductos = productos;
+        renderProductos(allProductos);
+      });
+    function renderProductos(productos) {
+      const grid = document.getElementById('productosGrid');
+      grid.innerHTML = productos.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.nombre}">
+          <div class="card-body">
+            <h3>${p.nombre}</h3>
+            <p>$${p.precio}</p>
+            ${p.eco ? '<span style="color:green;">Eco</span>' : ''}
+            <button class="btn" onclick="addToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})">Añadir al Carrito</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function filterEco(ecoOnly) {
+      const filtered = ecoOnly ? allProductos.filter(p => p.eco) : allProductos;
+      renderProductos(filtered);
+    }
+    function agregarAlCarrito(producto) {
+  let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  const existe = carrito.find(p => p._id === producto._id);
+  
+  if (existe) {
+    existe.cantidad += 1;
+  } else {
+    // AÑADIR CANTIDAD: 1
+    carrito.push({ ...producto, cantidad: 1 });
+  }
+  
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+  alert(`${producto.nombre} agregado al carrito`);
+  updateCartCount();
+}
+function updateCartCount() {
+  const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  const count = carrito.reduce((sum, p) => sum + p.cantidad, 0);
+  const elementos = document.querySelectorAll('.cart-count');
+  elementos.forEach(el => el.textContent = count);
+}
+
+updateCartCount();
+  </script>
+</body>
+</html>

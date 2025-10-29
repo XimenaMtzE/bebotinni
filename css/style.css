@@ -1,0 +1,628 @@
+/* ========================================
+   BEBOOTINNI – DISEÑO ROSA PASTEL ADORABLE
+   Versión: 2.0 – Todo en rosa, suave y legible
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+/* === VARIABLES DE COLOR – ROSA PASTEL TOTAL === */
+:root {
+  /* ROSAS PASTEL */
+  --rosa-bebe: #ff9ec9;           /* Rosa principal (encendido pero suave) */
+  --rosa-suave: #ffe4f0;          /* Fondo claro */
+  --rosa-pastel: #ffd6e8;         /* Tarjetas, botones */
+  --rosa-claro: #fff0f7;          /* Fondo general */
+  --rosa-nube: #fff5fa;           /* Fondo alternativo */
+
+  /* ROSAS INTENSOS (para texto y contraste) */
+  --rosa-texto: #d14d8f;          /* Texto principal – legible y lindo */
+  --rosa-fuerte: #ff6ba3;         /* Botones, hover, detalles */
+
+  /* CELESTES SUAVES (toques suaves) */
+  --celeste-bebe: hsl(197, 62%, 60%);        /* Detalles secundarios */
+  --celeste-suave: hwb(199 31% 0%);       /* Fondo de secciones */
+
+  /* AMARILLO Y VERDE (toques suaves) */
+  --amarillo-pastel: #fff9c4;
+  --verde-menta: hsl(186, 90%, 72%);
+
+  /* GRISES SUAVES */
+  --gris-suave: #fdf2f8;
+  --gris-claro: #f8e8f0;
+  --gris-borde: #ffe0ed;
+
+  /* SOMBRAS */
+  --sombra-suave: 0 6px 20px rgba(255, 110, 180, 0.12);
+  --sombra-hover: 0 12px 30px rgba(255, 110, 180, 0.18);
+  --sombra-popup: 0 15px 40px rgba(255, 110, 180, 0.2);
+}
+
+/* === RESET GLOBAL === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* === FONDO ROSA PASTEL EN TODO EL SITIO === */
+body {
+  font-family: 'Quicksand', 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--rosa-claro) 0%, var(--rosa-nube) 100%);
+  background-attachment: fixed;
+  color: var(--rosa-texto);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === CONTAINER CENTRADO === */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ========================================
+   NAVEGACIÓN – ROSA SUAVE Y ELEGANTE
+   ======================================== */
+nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 1.2rem 0;
+  box-shadow: var(--sombra-suave);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--rosa-bebe), var(--rosa-fuerte));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+nav a {
+  color: var(--rosa-texto);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+nav a:hover {
+  background: var(--rosa-pastel);
+  color: var(--rosa-fuerte);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 110, 180, 0.15);
+}
+
+/* Ícono del carrito */
+.cart-icon {
+  position: relative;
+  font-size: 1.3rem;
+  color: var(--rosa-texto);
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--rosa-fuerte);
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 0.6s ease;
+  box-shadow: 0 2px 8px rgba(255, 107, 163, 0.3);
+}
+
+/* ========================================
+   SLIDER PRINCIPAL – DEGRADADO ROSA PURO
+   ======================================== */
+.slider {
+  min-height: 75vh;
+  background: linear-gradient(135deg,
+    rgba(255, 158, 201, 0.9) 0%,
+    rgba(255, 182, 215, 0.85) 50%,
+    rgba(255, 212, 232, 0.8) 100%
+  );
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 6px solid var(--rosa-pastel);
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="170" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="100" cy="150" r="2" fill="rgba(255,255,255,0.12)"/></svg>');
+  animation: float 25s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.slider .container {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.slider h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  margin-bottom: 1.2rem;
+  letter-spacing: -1px;
+}
+
+.slider p {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 2.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========================================
+   BOTONES – ROSA CON GRADIENTE
+   ======================================== */
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--rosa-bebe), var(--rosa-fuerte));
+  color: hwb(0 0% 100%);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: var(--sombra-suave);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.6s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--sombra-hover);
+  background: linear-gradient(135deg, var(--rosa-fuerte), var(--rosa-bebe));
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   TARJETAS – LINDAS Y ROSAS
+   ======================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 2.2rem;
+  margin: 3rem 0;
+  padding: 0 0.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  border: 1px solid var(--gris-borde);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--rosa-bebe), var(--rosa-fuerte));
+  border-radius: 28px 28px 0 0;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--sombra-hover);
+}
+
+.card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.card-body {
+  padding: 1.8rem;
+  text-align: center;
+}
+
+.card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--rosa-texto);
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--rosa-fuerte);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+
+/* ========================================
+   TÍTULOS – ROSA Y CENTRADOS
+   ======================================== */
+h1, h2, h3 {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--rosa-bebe), var(--rosa-fuerte));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 2.5rem 0 1.5rem;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  font-weight: 600;
+  color: var(--rosa-texto);
+  margin: 2.5rem 0 1.5rem;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rosa-bebe), var(--rosa-fuerte));
+  border-radius: 2px;
+  margin: 0.8rem auto;
+}
+
+/* ========================================
+   FORMULARIOS – ROSA SUAVE
+   ======================================== */
+form {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 28px;
+  box-shadow: var(--sombra-suave);
+  margin: 2.5rem 0;
+  border: 1px solid var(--gris-borde);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 1.1rem;
+  margin: 0.6rem 0;
+  border: 2px solid var(--gris-borde);
+  border-radius: 18px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: var(--rosa-nube);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rosa-bebe);
+  box-shadow: 0 0 0 4px rgba(255, 158, 201, 0.15);
+  background: white;
+}
+
+label {
+  display: block;
+  margin: 1.2rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--rosa-texto);
+  font-size: 0.95rem;
+}
+
+/* ========================================
+   POPUPS – ROSA Y ADORABLES
+   ======================================== */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 182, 215, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content {
+  background: #d8f7ff;
+  padding: 2.8rem;
+  border-radius: 30px;
+  max-width: 92%;
+  width: 480px;
+  text-align: center;
+  box-shadow: var(--sombra-popup);
+  animation: popupRosa 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 3px solid var(--rosa-pastel);
+}
+
+.popup-content h3 {
+  margin: 0 0 1.2rem;
+  color: var(--rosa-fuerte);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.popup-content p {
+  font-size: 1.02rem;
+  color: var(--rosa-texto);
+  margin: 0 0 1.8rem;
+  line-height: 1.7;
+}
+
+.popup-content a {
+  color: var(--rosa-fuerte);
+  text-decoration: underline;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.popup-content a:hover {
+  color: var(--rosa-bebe);
+}
+
+@keyframes popupRosa {
+  from {
+    transform: scale(0.8) translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   CARRITO – ROSA Y FUNCIONAL
+   ======================================== */
+.carrito-item {
+  background: white;
+  border-radius: 24px;
+  padding: 1.6rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  transition: all 0.4s ease;
+  border: 1px solid var(--gris-borde);
+}
+
+.carrito-item:hover {
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-3px);
+  border-color: var(--rosa-bebe);
+}
+
+.carrito-img {
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid var(--rosa-pastel);
+  box-shadow: 0 2px 8px rgba(255, 158, 201, 0.2);
+}
+
+.cantidad-btn {
+  background: var(--rosa-bebe);
+  color: white;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.cantidad-btn:hover {
+  background: var(--rosa-fuerte);
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(255, 107, 163, 0.3);
+}
+
+/* Resumen del carrito */
+.resumen-card {
+  background: linear-gradient(135deg, var(--rosa-bebe), var(--rosa-fuerte));
+  color: white;
+  border-radius: 28px;
+  padding: 2.2rem;
+  text-align: center;
+  box-shadow: var(--sombra-suave);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.resumen-card h2 {
+  margin: 0 0 1.6rem;
+  font-size: 1.9rem;
+  -webkit-text-fill-color: white;
+}
+
+.resumen-card p {
+  margin: 0.9rem 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* Input de cupón */
+.cupon-input {
+  padding: 1rem 1.2rem;
+  border-radius: 28px;
+  border: 2px solid var(--gris-borde);
+  width: 70%;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.cupon-input:focus {
+  border-color: var(--rosa-bebe);
+  box-shadow: 0 0 0 4px rgba(255, 158, 201, 0.15);
+}
+
+/* Métodos de pago */
+.pago-opcion {
+  background: white;
+  color: var(--rosa-texto);
+  padding: 1.1rem;
+  border-radius: 20px;
+  margin: 0.6rem 0;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid var(--gris-borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 500;
+}
+
+.pago-opcion:hover, .pago-opcion.selected {
+  background: var(--rosa-pastel);
+  color: var(--rosa-fuerte);
+  border-color: var(--rosa-bebe);
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-suave);
+}
+
+/* ========================================
+   RESPONSIVE – PERFECTO EN MÓVIL
+   ======================================== */
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 1rem; }
+  nav .container { flex-direction: column; gap: 1rem; }
+  .slider { min-height: 65vh; padding: 2rem 0; }
+  .grid { gap: 1.8rem; }
+  .card:hover { transform: none; }
+  .carrito-item { flex-direction: column; text-align: center; }
+  .cupon-input { width: 100%; margin-bottom: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .slider h1 { font-size: 2.3rem; }
+  .slider p { font-size: 1.1rem; }
+  .popup-content { padding: 1.8rem; width: 95%; }
+  .btn { padding: 0.9rem 1.8rem; font-size: 1rem; }
+}
+
+/* ========================================
+   ANIMACIONES SUAVES
+   ======================================== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeInUp 0.7s ease-out; }
+
+/* Carrito vacío */
+#carritoVacio i {
+  font-size: 6.5rem;
+  color: var(--rosa-pastel);
+  animation: float 3s ease-in-out infinite;
+}
+
+#carritoVacio p {
+  font-size: 1.4rem;
+  color: var(--rosa-texto);
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+.text-center { text-align: center; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.mt-2 { margin-top: 2rem; }

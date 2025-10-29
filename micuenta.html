@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Cuenta - BebooTinni</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/home-cliente" style="font-weight:600; color:var(--rosa-bebe);">BebooTinni</a>
+      <div>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/carrito" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/about">Acerca de</a>
+        <a href="#" onclick="logout()">Salir</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container" style="max-width:800px; margin-top:2rem;">
+    <h1 style="text-align:center; color:var(--celeste-suave);">Mi Cuenta Personal</h1>
+    <div class="card" style="margin-top:2rem;">
+      <div class="card-body">
+        <div style="display:flex; align-items:center; margin-bottom:1.5rem;">
+          <i class="fas fa-user-circle" style="font-size:3rem; color:var(--rosa-bebe); margin-right:1rem;"></i>
+          <div>
+            <h3 id="nombreUsuario" style="margin:0; color:var(--naranja-suave);">Cargando...</h3>
+            <p style="margin:0.3rem 0; color:#666;" id="emailUsuario"></p>
+          </div>
+        </div>
+        <h4 style="color:var(--celeste-suave); border-bottom:1px solid #eee; padding-bottom:0.5rem;">Datos de la Cuenta</h4>
+        <form id="formEditar">
+          <label>Nombre completo</label>
+          <input type="text" id="editNombre" style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+          <label>Correo electrónico</label>
+          <input type="email" id="editEmail" style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" disabled />
+          <label>Nueva contraseña (dejar vacío para no cambiar)</label>
+          <input type="password" id="editPassword" style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:25px; border:1px solid #ddd;" />
+          <button type="button" class="btn" style="width:100%; background:var(--verde-menta); margin-top:1rem;" onclick="alert('Datos actualizados (simulado)')">
+            Editar Datos
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="card" style="margin-top:2rem;">
+      <div class="card-body">
+        <h4 style="color:var(--celeste-suave);">Pedidos Recientes</h4>
+        <p style="color:#999; text-align:center; padding:1rem;">No hay pedidos aún. ¡Explora el catálogo!</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) {
+      window.location.href = '/login';
+    } else {
+      document.getElementById('nombreUsuario').textContent = user.nombre;
+      document.getElementById('emailUsuario').textContent = user.email || 'cliente@bebootinni.mx';
+      document.getElementById('editNombre').value = user.nombre;
+      document.getElementById('editEmail').value = user.email || '';
+    }
+  </script>
+</body>
+</html>
